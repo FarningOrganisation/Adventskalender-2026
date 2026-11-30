@@ -1,0 +1,286 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    color-scheme: dark;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+
+body {
+    margin: 0;
+    color: #fff2d0;
+    background: #101c36;
+}
+
+.calendar {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: linear-gradient(#101c36, #233e60);
+}
+
+.calendar::before,
+.calendar::after {
+    content: '';
+    position: fixed;
+    z-index: 1;
+    top: -100vh;
+    right: 0;
+    left: 0;
+    height: 200vh;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle, #ffffff 0 2px, transparent 2.5px),
+        radial-gradient(circle, #dcecf5 0 3px, transparent 3.5px);
+    background-position: 15px 20px, 70px 80px;
+    background-size: 110px 130px, 170px 190px;
+    animation: snowfall 14s linear infinite;
+}
+
+.calendar::after {
+    opacity: 0.55;
+    background-position: 45px 60px, 120px 20px;
+    background-size: 150px 170px, 210px 230px;
+    animation-duration: 22s;
+    animation-delay: -8s;
+}
+
+main {
+    position: relative;
+    z-index: 2;
+    max-width: 880px;
+    margin: auto;
+    padding: 32px 20px;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translate3d(60px, 100vh, 0);
+    }
+}
+
+header {
+    text-align: center;
+}
+
+.eyebrow {
+    color: #9ed8db;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+h1 {
+    font-size: clamp(30px, 7vw, 64px);
+    margin: 18px 0;
+    color: #ffdc80;
+    text-shadow: 4px 4px #9a493e, 7px 7px #080f20;
+}
+
+progress {
+    width: min(360px, 90%);
+    accent-color: #ffdc80;
+    height: 16px;
+}
+
+#mode {
+    text-align: center;
+    font-size: 12px;
+    color: #ffdc80;
+    min-height: 16px;
+}
+
+#doors {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 14px;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+    color: inherit;
+    border: 3px solid #e8c57e;
+    background: #253b55;
+    padding: 10px;
+    box-shadow: 4px 4px #080f20;
+}
+
+button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
+}
+
+.door {
+    aspect-ratio: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    background: #913e50;
+    overflow: hidden;
+}
+
+.door:nth-child(even) {
+    background: #28645e;
+}
+
+.door::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 7px;
+    background: #dcecf5;
+}
+
+.door strong {
+    font-size: clamp(18px, 4vw, 32px);
+    z-index: 1;
+}
+
+.door span {
+    font-size: 11px;
+    z-index: 1;
+}
+
+.door.locked {
+    background: #293a52;
+    border-color: #64788f;
+    color: #aabbd0;
+}
+
+.door.open {
+    background: #f2dba8;
+    color: #182941;
+}
+
+.door.open img {
+    width: 65%;
+    height: 58%;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+@media (hover: hover) {
+    .door:not(.locked):hover {
+        transform: translateY(-3px);
+    }
+}
+
+footer {
+    text-align: center;
+    margin: 30px 0;
+}
+
+dialog {
+    width: min(650px, 94vw);
+    max-height: calc(100dvh - 24px);
+    padding: 0;
+    border: 4px solid #ffdc80;
+    background: #172944;
+    color: #fff2d0;
+    box-shadow: 8px 8px #080f20;
+}
+
+dialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+dialog::backdrop {
+    background: #080f20cc;
+}
+
+.bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+}
+
+iframe {
+    display: block;
+    width: 100%;
+    height: min(65vh, 520px);
+    min-height: 0;
+    border: 0;
+}
+
+.day {
+    min-height: 100vh;
+    min-height: 100dvh;
+    text-align: center;
+    padding: 24px;
+    background: #172944;
+    overflow-wrap: anywhere;
+}
+
+.day h1 {
+    font-size: 28px;
+    text-shadow: 3px 3px #080f20;
+    margin: 5px 0;
+}
+
+.day span {
+    display: block;
+    margin: 4px auto;
+    font-style: italic;
+}
+
+.day img {
+    width: min(100%, 360px);
+    max-height: 300px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    display: block;
+    margin: auto;
+}
+
+.day p {
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    #doors {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+    }
+
+    main {
+        padding: 20px 12px;
+    }
+
+    dialog {
+        width: calc(100vw - 16px);
+        max-height: calc(100dvh - 16px);
+    }
+
+    iframe {
+        height: calc(100dvh - 76px);
+    }
+
+    .day {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    #doors {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    h1 {
+        text-shadow: 3px 3px #9a493e, 5px 5px #080f20;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .calendar::before,
+    .calendar::after {
+        display: none;
+    }
+}

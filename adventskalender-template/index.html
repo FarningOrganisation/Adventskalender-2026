@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Farning Adventskalender</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body class="calendar">
+    <main>
+        <header>
+            <h1>Farning Adventskalender 2026</h1>
+            <p id="status" aria-live="polite"></p><progress id="progress" max="24" value="0"></progress>
+        </header>
+        <p id="mode"></p>
+        <section id="doors" aria-label="Adventskalender"></section>
+        <footer><button id="reset">↻ Kalender zurücksetzen</button></footer>
+    </main>
+    <dialog id="popup">
+        <div class="bar"><strong id="day-title"></strong><button id="close" aria-label="Schließen">✕</button></div>
+        <iframe id="content" title="Türchen"></iframe>
+    </dialog>
+</body>
+
+</html>
