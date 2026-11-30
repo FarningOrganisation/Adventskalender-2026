@@ -1,2 +1,2 @@
 # Adventskalender-2026
-I Adventskalender, dessen Inhalt die Kinder selbst gestaltet haben.
+Ein Adventskalender, dessen Inhalt die Kinder selbst gestaltet haben.
