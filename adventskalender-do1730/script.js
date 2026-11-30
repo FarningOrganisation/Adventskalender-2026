@@ -1,7 +1,8 @@
 // Für den Unterricht auf true setzen. Vor Veröffentlichung auf false setzen.
-const TEST_MODUS = true;
+const TEST_MODUS = false;
 const JAHR = 2026;
-const KEY = `pixel-advent-${JAHR}-${TEST_MODUS ? "test" : "live"}`;
+const KLASSE = "do1730";
+const KEY = `pixel-advent-${JAHR}-${TEST_MODUS ? "test" : "live"}-${KLASSE}`;
 const reihenfolge = [12, 3, 19, 6, 21, 8, 1, 17, 24, 10, 4, 15, 22, 7, 13, 2, 18, 11, 5, 23, 9, 16, 20, 14];
 let geoeffnet = new Set();
 try { const daten = JSON.parse(localStorage.getItem(KEY) || "[]"); if (Array.isArray(daten)) geoeffnet = new Set(daten.filter(n => Number.isInteger(n) && n >= 1 && n <= 24)); } catch { }
